@@ -1,0 +1,6 @@
+@Nexho.Auth.Poc_HostAddress = http://localhost:5004
+
+GET {{Nexho.Auth.Poc_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexho-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexho-auth
+  template:
+    metadata:
+      labels:
+        app: nexho-auth
+    spec:
+      containers:
+      - name: nexho-auth
+        image: nexho-auth-poc:dev
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - secretRef:
+            name: cosmosdb-secrets
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexho-auth
+spec:
+  type: NodePort
+  selector:
+    app: nexho-auth
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
